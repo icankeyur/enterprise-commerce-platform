@@ -1,0 +1,147 @@
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: Arial, sans-serif;
+  color: #182c24;
+  background: #fbfaf6;
+}
+
+body {
+  margin: 0;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 7%;
+  background: white;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 800;
+}
+
+nav {
+  display: flex;
+  gap: 24px;
+}
+
+nav a {
+  color: #182c24;
+  text-decoration: none;
+}
+
+.hero {
+  background: #173e32;
+  color: white;
+  padding: 80px 7%;
+}
+
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #c2d9b6;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 6vw, 72px);
+  letter-spacing: -2px;
+  margin: 22px 0;
+}
+
+.hero p {
+  color: #d4e2d8;
+  line-height: 1.6;
+}
+
+.shop-button {
+  display: inline-block;
+  padding: 15px 24px;
+  margin-top: 15px;
+  background: #e6cf94;
+  color: #173e32;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.catalogue {
+  padding: 45px 7%;
+}
+
+.search {
+  display: block;
+  padding: 14px;
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid #c9cec9;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0;
+}
+
+button {
+  padding: 11px 18px;
+  border: 1px solid #d2d8d2;
+  border-radius: 24px;
+  cursor: pointer;
+  background: white;
+  color: #173e32;
+}
+
+button.active {
+  background: #173e32;
+  color: white;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+.product {
+  background: white;
+  border: 1px solid #e3e6e1;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.product-image {
+  display: grid;
+  place-items: center;
+  min-height: 190px;
+  background: #edf0e8;
+  font-size: 68px;
+}
+
+.product-info {
+  padding: 20px;
+}
+
+.product-info small {
+  color: #65776c;
+}
+
+.product-info h3 {
+  font-size: 18px;
+}
+
+footer {
+  text-align: center;
+  padding: 26px;
+  color: #e3ebe6;
+  background: #173e32;
+}
