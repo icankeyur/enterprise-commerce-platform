@@ -32,3 +32,5 @@ project-recovery-backups/
 *.tfstate
 *.tfstate.*
 *.tfvars
+# Local recovery repository
+/maplecart-recovered/

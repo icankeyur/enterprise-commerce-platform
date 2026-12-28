@@ -11,8 +11,7 @@ from psycopg.errors import UniqueViolation
 from dotenv import load_dotenv
 from pwdlib import PasswordHash
 from pydantic import BaseModel, EmailStr, Field
-from fastapi import FastAPI, HTTPException
-
+from fastapi import FastAPI, HTTPException, Header
 
 load_dotenv(Path(__file__).with_name(".env"))
 
@@ -172,4 +171,69 @@ def login(data: LoginRequest):
         "message": "Login successful",
         "access_token": token,
         "token_type": "bearer"
+    }
+
+@app.get("/me")
+def get_current_user(
+    authorization: str | None = Header(default=None)
+):
+    unauthorized = HTTPException(
+        status_code=401,
+        detail="Invalid or missing authentication token",
+        headers={"WWW-Authenticate": "Bearer"}
+    )
+
+    if not authorization:
+        raise unauthorized
+
+    parts = authorization.split()
+
+    if len(parts) != 2 or parts[0].lower() != "bearer":
+        raise unauthorized
+
+    token = parts[1]
+
+    try:
+        payload = jwt.decode(
+            token,
+            JWT_SECRET,
+            algorithms=["HS256"],
+            issuer="maplecart-auth",
+            options={
+                "require": ["sub", "iss", "iat", "exp"]
+            }
+        )
+
+        user_id = payload["sub"]
+
+        # Validate the UUID before querying PostgreSQL
+        from uuid import UUID
+        user_id = UUID(user_id)
+
+    except (jwt.InvalidTokenError, ValueError, TypeError):
+        raise unauthorized
+
+    try:
+        with connect_db() as conn:
+            user = conn.execute(
+                """
+                SELECT id, email
+                FROM auth.users
+                WHERE id = %s
+                """,
+                (user_id,)
+            ).fetchone()
+
+    except psycopg.Error:
+        raise HTTPException(
+            status_code=503,
+            detail="Database unavailable"
+        )
+
+    if not user:
+        raise unauthorized
+
+    return {
+        "id": str(user["id"]),
+        "email": user["email"]
     }

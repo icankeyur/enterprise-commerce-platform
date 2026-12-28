@@ -1,0 +1,12 @@
+PASS: Backend health
+PASS: Database connectivity
+PASS: New registration
+PASS: Duplicate registration
+PASS: Wrong password rejection
+PASS: Successful login
+PASS: Valid JWT token
+PASS: Correct user identity
+PASS: Missing token rejection
+PASS: Invalid token rejection
+
+All 10 authentication tests passed.
